@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mariem Ayadi — Portfolio &amp; CV | E-Business ESSECT</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-2: #818cf8;
+      --accent: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #070b14;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.4rem;
+    }
+
+    .hero-profile {
+      background: linear-gradient(180deg, var(--surface), #0b1222);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 22px;
+      padding: 2.2rem;
+    }
+
+    .profile-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .avatar {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .badge-role {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 720px;
+      margin-bottom: 1rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-lbl {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .section-head {
+      margin-bottom: 1.4rem;
+    }
+
+    .section-tag {
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      color: var(--accent);
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.8rem;
+    }
+
+    .card ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .card li { margin-bottom: 0.55rem; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .lang-row:last-child { border-bottom: none; }
+
+    .project-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.15));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 20px;
+      padding: 1.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 640px) {
+      .hide-mobile { display: none; }
+      .hero-profile { padding: 1.4rem; }
+      .avatar { width: 120px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">Mariem Ayadi</a>
+      <div class="nav-links">
+        <a href="#cv" class="hide-mobile">CV Complet</a>
+        <a href="#competences" class="hide-mobile">Compétences</a>
+        <a href="#projets" class="hide-mobile">Projets</a>
+        <a href="https://ayadimariem2006-crypto.github.io/MarketFlow-AI/" class="btn btn-primary">MarketFlow AI →</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Profil & Photo -->
+    <section class="hero-profile">
+      <div class="profile-top">
+        <img src="profile.jpg" alt="Mariem Ayadi" class="avatar" onerror="this.style.display='none'" />
+        <div>
+          <div class="badge-role">Business Computing – E-Business • ESSECT Tunis</div>
+          <h1>Mariem Ayadi</h1>
+          <p class="bio">
+            Étudiante motivée et responsable en 2ème année E-Business à l'ESSECT, intéressée par le
+            Business Analysis, les Systèmes d'Information et la Gestion des Données. Organisée,
+            curieuse et rigoureuse, avec un objectif clair : connecter les besoins métiers avec des
+            solutions technologiques concrètes.
+          </p>
+          <div class="contact-row">
+            <span class="chip">📍 Tunis, Tunisie</span>
+            <a href="tel:+21651254020" class="chip">📞 +216 51 254 020</a>
+            <a href="mailto:ayadi.mariem.2006@gmail.com" class="chip">✉️ ayadi.mariem.2006@gmail.com</a>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="#cv" class="btn btn-primary">Voir mon parcours &amp; CV</a>
+            <a href="https://ayadimariem2006-crypto.github.io/MarketFlow-AI/" class="btn btn-outline">Découvrir MarketFlow AI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val">2ème Année</div>
+          <div class="stat-lbl">E-Business • ESSECT Tunis</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">14.54 / 20</div>
+          <div class="stat-lbl">Bac Économie &amp; Gestion (2025)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">UIB Bank</div>
+          <div class="stat-lbl">Stage d'un mois (Juillet 2026)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">Business Analyst</div>
+          <div class="stat-lbl">Objectif de carrière</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CV : Formation & Expérience -->
+    <section id="cv" style="margin-top: 2.8rem;">
+      <div class="section-head">
+        <div class="section-tag">Curriculum Vitae</div>
+        <h2 class="section-title">Formation, Expérience &amp; Certifications</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Formation Académique</h3>
+          <ul>
+            <li>
+              <strong>ESSECT – École Supérieure des Sciences Économiques et Commerciales de Tunis</strong><br />
+              Licence en Business Computing – E-Business (2ème année, Semestre 3 | 2026–2027)
+            </li>
+            <li>
+              <strong>Baccalauréat Tunisien – Économie et Gestion</strong><br />
+              Session 2025 | Moyenne finale : 14.54 / 20
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Expérience Professionnelle &amp; Certification</h3>
+          <ul>
+            <li>
+              <strong>Stage – UIB Bank</strong> (1 Juillet 2026 – 31 Juillet 2026)<br />
+              Stage d'un mois dans le secteur bancaire : découverte de l'environnement professionnel,
+              des processus et des exigences du terrain.
+            </li>
+            <li>
+              <strong>Certification : Developing Self-Confidence</strong><br />
+              Certificat de participation (28–29 Mars 2026)
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compétences & Langues -->
+    <section id="competences" style="margin-top: 2.5rem;">
+      <div class="section-head">
+        <div class="section-tag">Atouts &amp; Savoir-faire</div>
+        <h2 class="section-title">Compétences Techniques, Soft Skills &amp; Langues</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Compétences Techniques</h3>
+          <div class="tags">
+            <span class="tag">Business Computing</span>
+            <span class="tag">SQL &amp; Bases de données</span>
+            <span class="tag">Modélisation UML</span>
+            <span class="tag">Fondamentaux Programmation</span>
+            <span class="tag">Systèmes d'Information</span>
+            <span class="tag">Analyse de données</span>
+          </div>
+          <p style="color: var(--muted); font-size: 0.9rem;">
+            Intérêt marqué pour l'analyse des besoins métiers, la structuration des données et la
+            conception de solutions orientées utilisateur.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Qualités Personnelles &amp; Langues</h3>
+          <div class="tags">
+            <span class="tag">Organisation</span>
+            <span class="tag">Gestion du temps</span>
+            <span class="tag">Sérieux &amp; Rigueur</span>
+            <span class="tag">Travail d'équipe</span>
+            <span class="tag">Écoute active</span>
+            <span class="tag">Patience</span>
+          </div>
+          <div class="lang-row"><span>Arabe</span><strong>Langue maternelle</strong></div>
+          <div class="lang-row"><span>Français</span><strong>Notions de base</strong></div>
+          <div class="lang-row"><span>Anglais</span><strong>Notions de base</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projet -->
+    <section id="projets" style="margin-top: 2.8rem;">
+      <div class="section-head">
+        <div class="section-tag">Réalisation</div>
+        <h2 class="section-title">Projet Phare : MarketFlow AI</h2>
+      </div>
+
+      <div class="project-banner">
+        <div style="max-width: 660px;">
+          <div class="badge-role" style="margin-bottom: 0.45rem;">Assistant Marketing IA</div>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.4rem;">MarketFlow AI</h3>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            Plateforme et assistant conceptuel aidant les petites entreprises, commerçants et
+            entrepreneurs à structurer leur stratégie digitale, générer des idées de contenu et
+            suivre leurs objectifs marketing facilement.
+          </p>
+        </div>
+        <a href="https://ayadimariem2006-crypto.github.io/MarketFlow-AI/" class="btn btn-primary">
+          Ouvrir le site MarketFlow AI →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 <strong>Mariem Ayadi</strong> — Portfolio &amp; CV • Tunis, Tunisie
+  </footer>
+
+</body>
+</html>
